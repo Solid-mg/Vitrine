@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLID, l’ERP des entreprises à Madagascar</title>
+<meta name="description" content="Ventes, factures, livraisons, stock et trésorerie dans un seul logiciel. SOLID démarre avec un module et s’étend au rythme de votre entreprise.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Toute l’entreprise lit les mêmes chiffres.">
+<meta property="og:description" content="SOLID, l’ERP des entreprises à Madagascar : ventes, factures, livraisons, stock et trésorerie.">
+<meta property="og:image" content="https://solid-mg.github.io/Vitrine/img/partage.jpg">
+<meta property="og:url" content="https://solid-mg.github.io/Vitrine/">
+<link rel="canonical" href="https://solid-mg.github.io/Vitrine/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header>
+  <a class="marque" href="#haut"><img src="img/logo.svg" alt="" width="27" height="38">SOLID</a>
+  <nav aria-label="Sections">
+    <a href="#erp">Comprendre l’ERP</a>
+    <a href="#ecrans">Le logiciel</a>
+    <a href="#directions">Pour les directions</a>
+    <a href="#demarrer">Déploiement</a>
+  </nav>
+  <a class="btn" href="#contact">Demander une démo</a>
+</header>
+
+<main id="contenu">
+
+<section class="hero" id="haut">
+  <div class="hero-txt">
+    <h1>Toute l’entreprise lit les mêmes chiffres.</h1>
+    <p class="chapo">SOLID réunit ventes, factures, livraisons, stock et trésorerie dans un seul logiciel. Une information saisie une fois sert à tous ceux qui en ont besoin.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Demander une démo</a>
+      <a class="lien" href="#erp">Un ERP, c’est quoi ?</a>
+    </div>
+  </div>
+  <div class="etages" role="img" aria-label="Trois écrans de SOLID empilés : la caisse, les factures clients et le tableau de bord de facturation.">
+    <div class="flotte">
+      <img src="img/etage-0.webp" alt="" width="1760" height="1920">
+      <img src="img/etage-1.webp" alt="" width="1760" height="1920">
+      <img src="img/etage-2.webp" alt="" width="1760" height="1920" fetchpriority="high">
+      <svg viewBox="0 0 1760 1920" aria-hidden="true">
+        <g class="onde o2"><path d="M1063 958l-70-40 70-40 70 40z"/></g>
+        <g class="onde o1"><path d="M1063 1288l-70-40 70-40 70 40z"/></g>
+        <g class="onde o0"><path d="M1063 1618l-70-40 70-40 70 40z"/></g>
+        <g class="paquet"><path fill="#a5e37c" d="M1063 868l52 30-52 30-52-30z"/><path fill="#0a6e31" d="M1011 898l52 30v58l-52-30z"/><path fill="#2e9a3b" d="M1115 898l-52 30v58l52-30z"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="bande duo" id="erp">
+  <div class="desordre" role="img" aria-label="Un cahier indique 550 500, un tableur 448 000 et un message annonce 525 000 en caisse pour la même journée.">
+    <img src="img/tableur.webp" alt="" width="1600" height="1290">
+    <img src="img/cahier.webp" alt="" width="1600" height="1290">
+    <img src="img/telephone.webp" alt="" width="1600" height="1290">
+  </div>
+  <div>
+    <h2>Une seule journée de vente, trois totaux différents.</h2>
+    <p>Le cahier dit 550 500. Le tableur dit 448 000. La caisse contient 525 000. Personne n’a forcément triché : chacun a noté sa part, à sa façon, à un moment différent.</p>
+    <p>Un <strong>ERP</strong> est un logiciel de gestion où tous les services travaillent sur les mêmes données. Le vendeur, le magasinier, le livreur et le comptable ne recopient plus : ils complètent la même opération.</p>
+  </div>
+</section>
+
+<section class="bande clair" id="chaine">
+  <div class="tete">
+    <h2>Suivez une vente, du comptoir à la caisse.</h2>
+    <p>Vous vendez 5 bidons d’huile à 154 000 Ar. Regardez ce qui change pour chaque service, ou avancez vous-même étape par étape.</p>
+  </div>
+  <div class="sim">
+    <ol id="etapes"></ol>
+    <div class="etat">
+      <dl id="etat" aria-live="polite"></dl>
+      <div class="sim-bas">
+        <button class="btn" id="suivant" type="button">Enregistrer la vente</button>
+        <p id="note"></p>
+        <button class="lien discret" id="auto" type="button">Mettre en pause</button>
+      </div>
+    </div>
+  </div>
+  <p class="petit">Exemple simplifié, montants toutes taxes comprises. L’enchaînement est celui du logiciel.</p>
+</section>
+
+<section class="bande" id="ecrans">
+  <div class="tete">
+    <h2>Voici le logiciel, tel qu’il est.</h2>
+    <p>Ces images sont des captures de SOLID, remplies avec des données fictives.</p>
+  </div>
+  <div class="onglets scroll" role="tablist" aria-label="Écrans du logiciel" id="onglets"></div>
+  <figure id="panneau" role="tabpanel" tabindex="0">
+    <div class="cadre"><img id="capture" src="img/ecran-facturation.webp" alt="Tableau de bord de facturation" width="1920" height="1200"></div>
+    <figcaption><h3 id="cap-titre">Facturation</h3><p id="cap-texte">Total facturé, encaissé, impayé et en retard. Le chiffre d’affaires est suivi mois par mois et client par client.</p></figcaption>
+  </figure>
+</section>
+
+<section class="bande vert" id="grandir">
+  <div class="tete">
+    <h2>Commencez par un bloc. Gardez les mêmes fondations.</h2>
+    <p>Chaque module fonctionne avec les autres. Vous n’achetez pas un système entier le premier jour, et vous ne changez pas de logiciel quand l’entreprise grandit.</p>
+  </div>
+  <div class="tailles">
+    <article><img data-blocs="1" src="img/blocs-1.webp" alt="" width="468" height="362" loading="lazy"><h3>Un point de vente</h3><p>Encaisser, imprimer le ticket, connaître le solde de la caisse chaque soir. La caisse s’utilise aussi sur téléphone.</p></article>
+    <article><img data-blocs="2" src="img/blocs-2.webp" alt="" width="728" height="662" loading="lazy"><h3>Plusieurs équipes</h3><p>Factures, échéances, achats, stock et livraisons. Chaque personne a son compte et les menus de son rôle.</p></article>
+    <article><img data-blocs="3" src="img/blocs-3.webp" alt="" width="988" height="1112" loading="lazy"><h3>Plusieurs dépôts, plusieurs métiers</h3><p>Plusieurs caisses et emplacements de stock, des droits par rôle et des modules adaptés à vos processus.</p></article>
+  </div>
+</section>
+
+<section class="bande marine" id="directions">
+  <div class="tete">
+    <h2>Les questions qu’une direction pose avant de signer.</h2>
+    <p>Un ERP touche à l’argent, aux stocks et aux habitudes de travail. Ces réponses peuvent toutes être vérifiées pendant une démonstration.</p>
+  </div>
+  <div class="roles">
+    <div>
+      <h3>Direction générale</h3>
+      <h4>Et si nos façons de faire sont particulières ?</h4>
+      <p>Un moteur commun gère les comptes, les droits, les listes et les documents. Les règles propres à votre métier s’ajoutent par-dessus. Ce moteur porte déjà des applications de restauration, de livraison, d’épicerie, de location événementielle et de gestion de résidence avec contrôle d’accès par badge.</p>
+      <h4>Faut-il tout basculer d’un coup ?</h4>
+      <p>Non. On commence par un service, on mesure, puis on décide de la suite.</p>
+    </div>
+    <div>
+      <h3>Direction financière</h3>
+      <h4>Peut-on effacer un mouvement de caisse ?</h4>
+      <p>Non. Un mouvement ne se modifie pas : il s’annule, avec un motif, et l’annulation reste visible.</p>
+      <h4>Comment suivre ce que les clients doivent ?</h4>
+      <p>Par facture et par échéance, avec une limite de crédit par client. Les listes s’exportent en Excel, en CSV et en PDF.</p>
+    </div>
+    <div>
+      <h3>Direction informatique</h3>
+      <h4>Qui a accès à quoi ?</h4>
+      <p>Les droits se règlent par rôle et sont contrôlés par le serveur, pas seulement par l’écran. Un journal garde la trace des actions.</p>
+      <h4>Sur quoi cela repose-t-il ?</h4>
+      <p>Une application web, une base PostgreSQL et une API REST documentée. Des sauvegardes quotidiennes, contrôlées après chaque copie, peuvent être activées.</p>
+    </div>
+  </div>
+  <div class="perimetre">
+    <h3>Ce que vous trouvez dans SOLID, et ce que nous préparons avec vous</h3>
+    <div>
+      <div><h4>Dans le logiciel</h4>
+        <ul><li>Ventes et caisse</li><li>Factures, avoirs, échéances</li><li>Achats et réceptions</li><li>Stock, emplacements, inventaires</li><li>Livraisons et tournées</li><li>Trésorerie multi-caisses</li><li>Fiches du personnel</li></ul></div>
+      <div><h4>À étudier ensemble</h4>
+        <ul><li>Reprise de vos données existantes</li><li>Connexion à vos autres logiciels</li><li>Règles et documents propres à votre métier</li><li>Choix de l’hébergement</li></ul></div>
+      <div class="comptable"><h4>Un comptable à vos côtés</h4>
+        <p>Un logiciel ne remplace pas un bon conseil. Si vous en avez besoin, notre comptable vous accompagne pour organiser vos factures, vos caisses et vos taxes dès la mise en place.</p><a href="#contact">En parler avec nous</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="demarrer">
+  <div class="tete">
+    <h2>Un déploiement par étapes, chacune validée par vous.</h2>
+    <p>Un projet ERP devient risqué quand le périmètre est flou ou que les équipes découvrent l’outil trop tard. Chaque étape sert à l’éviter.</p>
+  </div>
+  <ol class="etapes-projet">
+    <li><h3>Cadrer</h3><p>Nous suivons une opération réelle chez vous, de bout en bout.</p><strong>Vous recevez un périmètre écrit et un devis.</strong></li>
+    <li><h3>Piloter</h3><p>Un service utilise SOLID avec vos articles, vos clients et vos tarifs.</p><strong>Vous décidez de continuer, d’ajuster ou d’arrêter.</strong></li>
+    <li><h3>Former</h3><p>Chaque rôle apprend ses propres écrans, sur ses propres tâches.</p><strong>Vos équipes savent travailler seules.</strong></li>
+    <li><h3>Étendre</h3><p>Les modules suivants s’ajoutent sur les données déjà en place.</p><strong>Vous avancez à votre rythme.</strong></li>
+  </ol>
+</section>
+
+<section class="bande clair faq" id="questions">
+  <h2>Avant de nous écrire</h2>
+  <div>
+    <details open><summary>Faut-il être à l’aise en informatique ?</summary><p>Non. La caisse se résume à toucher un article puis à encaisser. Chaque personne ne voit que les menus de son rôle.</p></details>
+    <details><summary>Que se passe-t-il quand internet coupe ?</summary><p>L’application mobile permet certaines saisies hors ligne et les envoie au retour du réseau. Les écrans web ont besoin d’une connexion au serveur. Votre situation réseau se vérifie pendant le cadrage.</p></details>
+    <details><summary>Excel ne suffit-il pas ?</summary><p>Il suffit tant qu’une seule personne tient le fichier. Dès que plusieurs personnes vendent, livrent et encaissent, il faut savoir qui a saisi quoi, et travailler sur la même version.</p></details>
+    <details><summary>Combien cela coûte-t-il ?</summary><p>Le prix dépend des modules, du nombre d’utilisateurs et des adaptations. Vous recevez un devis écrit après le cadrage, avant tout engagement.</p></details>
+  </div>
+</section>
+
+<section class="bande vert contact" id="contact">
+  <div>
+    <h2>Montrez-nous une opération qui vous fait perdre du temps.</h2>
+    <p>La démonstration partira de ce cas précis, pas d’une présentation générale.</p>
+  </div>
+  <form id="formulaire">
+    <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+    <label for="f-ent">Entreprise<input id="f-ent" name="entreprise" autocomplete="organization" required></label>
+    <label for="f-taille">Utilisateurs prévus<select id="f-taille" name="taille"><option>1 à 5</option><option>6 à 20</option><option>21 à 100</option><option>Plus de 100</option></select></label>
+    <label for="f-besoin" class="large">L’opération à améliorer<textarea id="f-besoin" name="besoin" rows="3" required placeholder="Ex. : le stock du dépôt ne correspond jamais aux factures."></textarea></label>
+    <button class="btn" type="submit">Préparer mon message</button>
+    <p id="retour" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <a class="marque" href="#haut"><img src="img/logo.svg" alt="" width="27" height="38">SOLID</a>
+  <p>Gérez. Vendez. Suivez.</p>
+  <p id="coordonnees"></p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

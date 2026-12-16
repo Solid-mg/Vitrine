@@ -1,0 +1,137 @@
+{
+  // ===== À REMPLIR DÈS QUE POSSIBLE =====
+  // whatsapp : numéro international sans « + » ni espaces (ex. 261XXXXXXXXX). email : adresse professionnelle.
+  const CONTACT = { whatsapp: '', email: '' };
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...enfants) => { const e = Object.assign(document.createElement(tag), props); e.append(...enfants); return e; };
+  const ar = (n) => n.toLocaleString('fr-FR').replace(/\s/g, ' ') + ' Ar';
+
+  // ---------- Suivre une vente (même enchaînement que SOLID : vente, facture, livraison, règlement) ----------
+  const etapes = [
+    { t: 'La vente est enregistrée', d: 'Le vendeur choisit le client et les articles.', b: 'Enregistrer la vente', n: 'La vente existe. Rien n’est encore sorti du dépôt, et la caisse n’a pas bougé.' },
+    { t: 'La facture est créée', d: 'Elle reprend la vente, sans nouvelle saisie.', b: 'Créer la facture', n: 'Le comptable voit aussitôt 770 000 Ar à encaisser.' },
+    { t: 'La livraison est clôturée', d: 'Le stock sort au moment où la marchandise part.', b: 'Clôturer la livraison', n: 'Le magasinier lit 35 bidons, sans refaire le compte.' },
+    { t: 'Le client règle', d: 'L’argent entre dans la caisse choisie.', b: 'Enregistrer le règlement', n: 'La facture est soldée et la caisse est à jour. Chaque service lit la même histoire.' },
+  ];
+  const lignes = (n) => [
+    ['Vente', n >= 1 ? 'Enregistrée' : 'Aucune'],
+    ['Facture', n >= 4 ? 'Payée' : n >= 2 ? 'Validée' : 'Aucune'],
+    ['Stock d’huile au dépôt', (n >= 3 ? 35 : 40) + ' bidons'],
+    ['Reste à encaisser', ar(n === 2 || n === 3 ? 770000 : 0)],
+    ['Caisse magasin', ar(n >= 4 ? 2020000 : 1250000)],
+    ['Recopies à la main', '0'],
+  ];
+  let pas = 0, avant = lignes(0);
+  const COCHE = '<svg viewBox="0 0 14 12" fill="none" stroke="#fff" stroke-width="2.6"><path d="M1 6l4 4 8-9"/></svg>';
+  const dessiner = () => {
+    $('etapes').replaceChildren(...etapes.map((e, i) => {
+      const rond = el('i'); rond.innerHTML = COCHE;
+      return el('li', { className: i < pas ? 'fait' : '' }, rond, el('div', {}, el('b', { textContent: e.t }), el('span', { textContent: e.d })));
+    }));
+    const l = lignes(pas);
+    $('etat').replaceChildren(...l.map(([k, v], i) => el('div', { className: pas && v !== avant[i][1] ? 'neuf' : '' }, el('dt', { textContent: k }), el('dd', { textContent: v }))));
+    avant = l;
+    $('suivant').textContent = pas < 4 ? etapes[pas].b : 'Recommencer';
+    $('note').textContent = pas ? etapes[pas - 1].n : 'Au départ : 40 bidons en stock et 1 250 000 Ar en caisse.';
+  };
+  dessiner();
+
+  // Lecture automatique tant que la section est à l'écran ; un clic du visiteur lui rend la main.
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lecture = !calme, visible = false, minuteur = 0;
+  const avancer = () => { pas = (pas + 1) % 5; dessiner(); };
+  const rythmer = () => {
+    clearTimeout(minuteur);
+    $('auto').hidden = calme;
+    $('auto').textContent = lecture ? 'Mettre en pause' : 'Lecture automatique';
+    $('etat').setAttribute('aria-live', lecture ? 'off' : 'polite');
+    if (lecture && visible) minuteur = setTimeout(() => { avancer(); rythmer(); }, pas === 4 ? 4500 : pas === 0 ? 1500 : 2900);
+  };
+  $('suivant').addEventListener('click', () => { lecture = false; avancer(); rythmer(); });
+  $('auto').addEventListener('click', () => { lecture = !lecture; rythmer(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; rythmer(); }, { threshold: 0.35 }).observe(document.querySelector('.sim'));
+
+  // ---------- Blocs (même dessin que studio/src/solid/Site.tsx), posés un par un ----------
+  const U = 150, COS = Math.cos(Math.PI / 6);
+  const iso = (x, y, z) => [(x - y) * COS * U, ((x + y) / 2 - z) * U];
+  const face = (f, o, ...p) => `<polygon fill="${f}" stroke="${o < 1 ? 'none' : f}" stroke-width="3" opacity="${o}" points="${p.map((q) => iso(...q).map((v) => v.toFixed(1)).join()).join(' ')}"/>`;
+  const T = { b: ['#fff', '#dde8f0', '#bfd0de'], c: ['#5cc8ff', '#00a6ff', '#0077c2'], m: ['#1d4a82', '#0b2a52', '#04152e'], v: ['#a5e37c', '#2e9a3b', '#0a6e31'] };
+  const bloc = ([x, y, z, c], i) => {
+    const [haut, droite, gauche] = T[c]; let f = '';
+    for (const k of [0.16, 0.58]) {
+      const l = k + 0.26;
+      f += face('#fff', 0.26, [x + k, y + 1, z + 0.72], [x + l, y + 1, z + 0.72], [x + l, y + 1, z + 0.34], [x + k, y + 1, z + 0.34]);
+      f += face('#fff', 0.4, [x + 1, y + k, z + 0.72], [x + 1, y + l, z + 0.72], [x + 1, y + l, z + 0.34], [x + 1, y + k, z + 0.34]);
+    }
+    return `<g class="bloc" style="--b:${i}">${face(haut, 1, [x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1])}${face(gauche, 1, [x, y + 1, z + 1], [x + 1, y + 1, z + 1], [x + 1, y + 1, z], [x, y + 1, z])}${face(droite, 1, [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x + 1, y + 1, z], [x + 1, y, z])}${f}</g>`;
+  };
+  const tour = [];
+  [[4, 3, 2], [3, 3, 1], [2, 1, 1]].forEach((r, y) => r.forEach((n, x) => { for (let z = 0; z < n; z++) tour.push([x, y, z, 'mbcmbvc'[(x * 2 + y * 3 + z * 2) % 7]]); }));
+  tour.sort((a, b) => a[0] + a[1] - b[0] - b[1] || a[2] - b[2]);
+  const groupes = { 1: [1, [[0, 0, 0, 'b']], 1], 2: [2, [[0, 0, 0, 'm'], [0, 0, 1, 'b'], [1, 0, 0, 'c'], [0, 1, 0, 'b'], [1, 1, 0, 'm']], 2], 3: [3, tour, 4] };
+  for (const img of document.querySelectorAll('[data-blocs]')) {
+    const [n, liste, h] = groupes[img.dataset.blocs], m = 0.4;
+    const l = (n + 2 * m) * COS * U, y0 = -Math.max(h, m) * U - 4;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `${-l} ${y0} ${2 * l} ${(n + m) * U + 4 - y0}`); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = face('#0a8a3c', 0.42, [-m, -m, 0], [n + m, -m, 0], [n + m, n + m, 0], [-m, n + m, 0]) + liste.map(bloc).join('');
+    img.replaceWith(svg);
+  }
+
+  // ---------- Entrée en scène au défilement ----------
+  const entrees = document.querySelectorAll('.tete>*, .duo>div:last-child, .sim, .onglets, #panneau, .roles>div, .perimetre, .faq>*, .contact>*');
+  for (const e of entrees) { e.classList.add('attend'); e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 4); }
+  const vigie = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { e.target.classList.add('vu'); vigie.unobserve(e.target); } }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  for (const e of [...entrees, ...document.querySelectorAll('.desordre, .tailles article, .etapes-projet')]) vigie.observe(e);
+
+  // ---------- Écrans ----------
+  const ecrans = [
+    ['facturation', 'Facturation', 'Total facturé, encaissé, impayé et en retard. Le chiffre d’affaires est suivi mois par mois et client par client.'],
+    ['vente', 'Vente directe', 'Toucher un article l’ajoute au panier. Paiement en espèces, Mobile Money ou carte, avec la monnaie à rendre.'],
+    ['finance', 'Finance', 'Ce que les clients doivent et l’argent réellement disponible, sur le même écran.'],
+    ['caisse', 'Trésorerie', 'Espèces, Mobile Money et banque : un solde par caisse, les entrées et les sorties du jour.'],
+    ['livraisons', 'Livraisons', 'Chaque colis avec son destinataire, son lieu et le montant à encaisser à la remise.'],
+    ['home', 'Résidence', 'Locataires, logements et badges. Les contrôleurs posés aux portes remontent chaque passage, autorisé ou refusé.'],
+    ['cuisine', 'Cuisine', 'Un exemple d’adaptation à un métier : les commandes du restaurant passent de « à préparer » à « remise ».'],
+    ['tel', 'Sur téléphone', 'La même vente directe, réorganisée pour un petit écran tactile.'],
+  ];
+  const choisir = (i, focus) => {
+    const [f, t, d] = ecrans[i];
+    [...$('onglets').children].forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && focus) b.focus(); });
+    const img = $('capture');
+    img.removeAttribute('width'); img.removeAttribute('height');
+    img.src = `img/ecran-${f}.webp`; img.alt = `Écran SOLID : ${t}`;
+    for (const e of [img, img.closest('figure').querySelector('figcaption')]) { e.classList.remove('change'); void e.offsetWidth; e.classList.add('change'); }
+    $('cap-titre').textContent = t; $('cap-texte').textContent = d;
+    $('panneau').setAttribute('aria-labelledby', 'o-' + f);
+  };
+  $('onglets').append(...ecrans.map(([f, t], i) => {
+    const b = el('button', { id: 'o-' + f, type: 'button', textContent: t, onclick: () => choisir(i) });
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panneau');
+    return b;
+  }));
+  $('onglets').addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault();
+    const i = [...$('onglets').children].findIndex((b) => b.tabIndex === 0);
+    choisir((i + d + ecrans.length) % ecrans.length, true);
+  });
+  choisir(0);
+
+  // ---------- Contact : le message part de la messagerie du visiteur, rien n'est stocké ici ----------
+  const bouton = $('formulaire').querySelector('button');
+  bouton.textContent = CONTACT.whatsapp ? 'Envoyer sur WhatsApp' : CONTACT.email ? 'Envoyer par e-mail' : 'Copier mon message';
+  $('formulaire').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const msg = `Bonjour, je souhaite une démonstration de SOLID.\n\nNom : ${f.get('nom')}\nEntreprise : ${f.get('entreprise')}\nUtilisateurs prévus : ${f.get('taille')}\nOpération à améliorer : ${f.get('besoin')}`;
+    if (CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    else if (CONTACT.email) location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Démonstration SOLID')}&body=${encodeURIComponent(msg)}`;
+    else {
+      try { await navigator.clipboard.writeText(msg); $('retour').textContent = 'Message copié. Collez-le dans la conversation de votre choix.'; }
+      catch { $('retour').textContent = msg; }
+    }
+  });
+  $('coordonnees').textContent = [CONTACT.whatsapp && '+' + CONTACT.whatsapp, CONTACT.email].filter(Boolean).join(' · ');
+}

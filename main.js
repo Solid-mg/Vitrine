@@ -1,7 +1,7 @@
 {
   // ===== À REMPLIR DÈS QUE POSSIBLE =====
   // whatsapp : numéro international sans « + » ni espaces (ex. 261XXXXXXXXX). email : adresse professionnelle.
-  const CONTACT = { whatsapp: '', email: '' };
+  const CONTACT = { whatsapp: '', email: 'solid.sass.mg@gmail.com' };
 
   // ===== STATISTIQUES (Umami, sans cookie) =====
   // umami : identifiant du site (Umami > Settings > Websites > Website ID). Vide : aucun suivi.
@@ -131,13 +131,22 @@
     const f = new FormData(e.target);
     const msg = `Bonjour, je souhaite une démonstration de SOLID.\n\nNom : ${f.get('nom')}\nEntreprise : ${f.get('entreprise')}\nUtilisateurs prévus : ${f.get('taille')}\nOpération à améliorer : ${f.get('besoin')}`;
     if (CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    else if (CONTACT.email) location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Démonstration SOLID')}&body=${encodeURIComponent(msg)}`;
+    else if (CONTACT.email) {
+      const sujet = encodeURIComponent('Démonstration SOLID'), corps = encodeURIComponent(msg);
+      // Sans messagerie configurée, mailto n'ouvre rien : le message est aussi copié et Gmail proposé.
+      const copie = await navigator.clipboard.writeText(msg).then(() => true, () => false);
+      $('retour').replaceChildren('Votre messagerie s’ouvre : il reste à envoyer le message. Rien ne s’ouvre ? ',
+        el('a', { href: `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}&su=${sujet}&body=${corps}`, target: '_blank', rel: 'noopener', textContent: 'Écrire avec Gmail' }),
+        ` ou écrivez à ${CONTACT.email}${copie ? ' (message déjà copié)' : ''}.`);
+      location.href = `mailto:${CONTACT.email}?subject=${sujet}&body=${corps}`;
+    }
     else {
       try { await navigator.clipboard.writeText(msg); $('retour').textContent = 'Message copié. Collez-le dans la conversation de votre choix.'; }
       catch { $('retour').textContent = msg; }
     }
   });
-  $('coordonnees').textContent = [CONTACT.whatsapp && '+' + CONTACT.whatsapp, CONTACT.email].filter(Boolean).join(' · ');
+  if (CONTACT.whatsapp) $('coordonnees').append(el('a', { href: `https://wa.me/${CONTACT.whatsapp}`, textContent: '+' + CONTACT.whatsapp }), CONTACT.email ? ' · ' : '');
+  if (CONTACT.email) $('coordonnees').append(el('a', { href: `mailto:${CONTACT.email}`, textContent: CONTACT.email }));
 
   // ---------- Statistiques : actions seulement, jamais le contenu du formulaire ----------
   if (STATS.umami && location.hostname === STATS.domaine) {

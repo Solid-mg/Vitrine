@@ -84,7 +84,7 @@
   }
 
   // ---------- Entrée en scène au défilement ----------
-  const entrees = document.querySelectorAll('.tete>*, .clients>article, .duo>div:last-child, .sim, .onglets, #panneau, .roles>div, .perimetre, .faq>*, .contact>*');
+  const entrees = document.querySelectorAll('.tete>*, .activites>article, .duo>div:last-child, .sim, .onglets, #panneau, .roles>div, .perimetre, .faq>*, .contact>*');
   for (const e of entrees) { e.classList.add('attend'); e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 4); }
   const vigie = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { e.target.classList.add('vu'); vigie.unobserve(e.target); } }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   for (const e of [...entrees, ...document.querySelectorAll('.desordre, .tailles article, .etapes-projet')]) vigie.observe(e);
@@ -161,6 +161,6 @@
       clearTimeout(minuteries.get(t));
       if (isIntersecting) minuteries.set(t, setTimeout(() => { suivre('section-lue', { section: t.id }); lues.unobserve(t); }, 3000));
     } }, { rootMargin: '-50% 0px -50% 0px' });
-    for (const id of ['erp', 'chaine', 'ecrans', 'clients', 'grandir', 'directions', 'demarrer', 'contact']) lues.observe($(id));
+    for (const id of ['erp', 'chaine', 'ecrans', 'activites', 'grandir', 'directions', 'demarrer', 'contact']) lues.observe($(id));
   }
 }

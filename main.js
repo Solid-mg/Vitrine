@@ -5,7 +5,7 @@
 
   // ===== STATISTIQUES (Umami, sans cookie) =====
   // umami : identifiant du site (Umami > Settings > Websites > Website ID). Vide : aucun suivi.
-  const STATS = { umami: '', domaine: 'solid-mg.github.io' };
+  const STATS = { umami: 'fa9630e7-90f7-4908-a1f9-506452421e42', domaine: 'solid-mg.github.io' };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, props = {}, ...enfants) => { const e = Object.assign(document.createElement(tag), props); e.append(...enfants); return e; };

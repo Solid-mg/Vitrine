@@ -170,3 +170,6 @@ footer .marque{color:var(--encre)}#coordonnees{margin-left:auto}
  #etapes li{padding:14px 18px}#etat div{padding:16px 14px}#etat dd{font-size:19px}.sim-bas{padding:18px}.sim-bas .btn{width:100%}
  .etapes-projet,form{grid-template-columns:minmax(0,1fr)}.cadre{height:auto}.cadre img{height:auto;max-height:560px}#coordonnees{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Les éléments en mouvement ne doivent jamais élargir la page. */
+html{overflow-x:clip}.duo,#ecrans{overflow-x:clip}

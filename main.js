@@ -3,6 +3,10 @@
   // whatsapp : numéro international sans « + » ni espaces (ex. 261XXXXXXXXX). email : adresse professionnelle.
   const CONTACT = { whatsapp: '', email: '' };
 
+  // ===== STATISTIQUES (Umami, sans cookie) =====
+  // umami : identifiant du site (Umami > Settings > Websites > Website ID). Vide : aucun suivi.
+  const STATS = { umami: '', domaine: 'solid-mg.github.io' };
+
   const $ = (id) => document.getElementById(id);
   const el = (tag, props = {}, ...enfants) => { const e = Object.assign(document.createElement(tag), props); e.append(...enfants); return e; };
   const ar = (n) => n.toLocaleString('fr-FR').replace(/\s/g, ' ') + ' Ar';
@@ -134,4 +138,29 @@
     }
   });
   $('coordonnees').textContent = [CONTACT.whatsapp && '+' + CONTACT.whatsapp, CONTACT.email].filter(Boolean).join(' · ');
+
+  // ---------- Statistiques : actions seulement, jamais le contenu du formulaire ----------
+  if (STATS.umami && location.hostname === STATS.domaine) {
+    const attente = [];
+    const suivre = (nom, infos) => (window.umami ? window.umami.track(nom, infos) : attente.push([nom, infos]));
+    const script = el('script', { src: 'https://cloud.umami.is/script.js', defer: true });
+    script.dataset.websiteId = STATS.umami;
+    script.dataset.domains = STATS.domaine;
+    script.onload = () => attente.splice(0).forEach((a) => suivre(...a));
+    document.head.append(script);
+    $('mesure').hidden = false;
+
+    for (const a of document.querySelectorAll('a[href="#contact"]')) a.addEventListener('click', () => suivre('clic-demo', { endroit: a.closest('header') ? 'menu' : a.closest('.hero') ? 'accueil' : 'comptable' }));
+    $('formulaire').addEventListener('submit', () => suivre('formulaire-envoye', { canal: CONTACT.whatsapp ? 'whatsapp' : CONTACT.email ? 'email' : 'copie' }));
+    $('suivant').addEventListener('click', () => suivre('vente-essayee'));
+    [...$('onglets').children].forEach((b) => b.addEventListener('click', () => suivre('ecran-vu', { ecran: b.textContent })));
+    for (const d of document.querySelectorAll('.faq summary')) d.addEventListener('click', () => { if (!d.parentNode.open) suivre('question-ouverte', { question: d.textContent }); });
+    // Sections réellement atteintes : « directions » signale l'intérêt des grandes structures.
+    const minuteries = new Map(); // comptée après 3 s à l'écran, pas au simple passage
+    const lues = new IntersectionObserver((l) => { for (const { target: t, isIntersecting } of l) {
+      clearTimeout(minuteries.get(t));
+      if (isIntersecting) minuteries.set(t, setTimeout(() => { suivre('section-lue', { section: t.id }); lues.unobserve(t); }, 3000));
+    } }, { rootMargin: '-50% 0px -50% 0px' });
+    for (const id of ['erp', 'chaine', 'ecrans', 'grandir', 'directions', 'demarrer', 'contact']) lues.observe($(id));
+  }
 }

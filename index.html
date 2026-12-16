@@ -3,21 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SOLID, l’ERP des entreprises à Madagascar</title>
-<meta name="description" content="Ventes, factures, livraisons, stock et trésorerie dans un seul logiciel. SOLID démarre avec un module et s’étend au rythme de votre entreprise.">
+<title>SOLID, ERP et logiciel de gestion à Madagascar</title>
+<meta name="description" content="SOLID, logiciel de gestion pour les entreprises à Madagascar : ventes, caisse, factures, stock, livraisons et trésorerie. Démonstration sur votre cas réel.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Toute l’entreprise lit les mêmes chiffres.">
 <meta property="og:description" content="SOLID, l’ERP des entreprises à Madagascar : ventes, factures, livraisons, stock et trésorerie.">
 <meta property="og:image" content="https://solid-mg.github.io/Vitrine/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo SOLID et trois écrans du logiciel : caisse, factures, tableau de bord">
+<meta property="og:site_name" content="SOLID">
 <meta property="og:url" content="https://solid-mg.github.io/Vitrine/">
 <link rel="canonical" href="https://solid-mg.github.io/Vitrine/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://solid-mg.github.io/Vitrine/#organisation", "name": "SOLID", "url": "https://solid-mg.github.io/Vitrine/", "logo": "https://solid-mg.github.io/Vitrine/img/icone-512.png", "areaServed": {"@type": "Country", "name": "Madagascar"}}, {"@type": "WebSite", "@id": "https://solid-mg.github.io/Vitrine/#site", "url": "https://solid-mg.github.io/Vitrine/", "name": "SOLID", "inLanguage": "fr", "publisher": {"@id": "https://solid-mg.github.io/Vitrine/#organisation"}}, {"@type": "SoftwareApplication", "name": "SOLID ERP", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android", "url": "https://solid-mg.github.io/Vitrine/", "description": "SOLID, logiciel de gestion pour les entreprises à Madagascar : ventes, caisse, factures, stock, livraisons et trésorerie. Démonstration sur votre cas réel.", "image": "https://solid-mg.github.io/Vitrine/img/partage.jpg", "screenshot": "https://solid-mg.github.io/Vitrine/img/ecran-facturation.webp", "inLanguage": "fr", "publisher": {"@id": "https://solid-mg.github.io/Vitrine/#organisation"}, "featureList": ["Ventes et caisse", "Factures, avoirs et échéances", "Achats et réceptions", "Stock et inventaires", "Livraisons et tournées", "Trésorerie multi-caisses"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il être à l’aise en informatique ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La caisse se résume à toucher un article puis à encaisser. Chaque personne ne voit que les menus de son rôle."}}, {"@type": "Question", "name": "Que se passe-t-il quand internet coupe ?", "acceptedAnswer": {"@type": "Answer", "text": "L’application mobile permet certaines saisies hors ligne et les envoie au retour du réseau. Les écrans web ont besoin d’une connexion au serveur. Votre situation réseau se vérifie pendant le cadrage."}}, {"@type": "Question", "name": "Excel ne suffit-il pas ?", "acceptedAnswer": {"@type": "Answer", "text": "Il suffit tant qu’une seule personne tient le fichier. Dès que plusieurs personnes vendent, livrent et encaissent, il faut savoir qui a saisi quoi, et travailler sur la même version."}}, {"@type": "Question", "name": "Combien cela coûte-t-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Le prix dépend des modules, du nombre d’utilisateurs et des adaptations. Vous recevez un devis écrit après le cadrage, avant tout engagement."}}]}]}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -38,7 +45,7 @@
 <section class="hero" id="haut">
   <div class="hero-txt">
     <h1>Toute l’entreprise lit les mêmes chiffres.</h1>
-    <p class="chapo">SOLID réunit ventes, factures, livraisons, stock et trésorerie dans un seul logiciel. Une information saisie une fois sert à tous ceux qui en ont besoin.</p>
+    <p class="chapo">SOLID est le logiciel de gestion des entreprises à Madagascar : ventes, factures, livraisons, stock et trésorerie au même endroit. Une information saisie une fois sert à tous ceux qui en ont besoin.</p>
     <div class="actions">
       <a class="btn" href="#contact">Demander une démo</a>
       <a class="lien" href="#erp">Un ERP, c’est quoi ?</a>
@@ -198,6 +205,7 @@
 <footer>
   <a class="marque" href="#haut"><img src="img/logo.svg" alt="" width="27" height="38">SOLID</a>
   <p>Gérez. Vendez. Suivez.</p>
+  <p id="mesure" hidden>Mesure d’audience anonyme, sans cookie.</p>
   <p id="coordonnees"></p>
 </footer>
 <script src="main.js"></script>

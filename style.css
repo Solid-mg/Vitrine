@@ -173,3 +173,10 @@ footer .marque{color:var(--encre)}#coordonnees{margin-left:auto}
 
 /* Les éléments en mouvement ne doivent jamais élargir la page. */
 html{overflow-x:clip}.duo,#ecrans{overflow-x:clip}
+
+.clients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.clients article{background:#fff;border-radius:10px;padding:clamp(22px,2.6vw,38px);display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,2.4vw,34px);align-items:center}
+.clients img{width:100%;max-height:200px;object-fit:contain}
+.clients h3{font-size:28px}.clients p{margin-top:12px;color:var(--doux)}.clients .metier{margin-top:4px;color:var(--encre);font-weight:700;line-height:1.4}
+@media(max-width:1180px){.clients article{grid-template-columns:minmax(0,1fr);align-content:start}.clients img{width:auto;height:170px;justify-self:start}}
+@media(max-width:700px){.clients{grid-template-columns:minmax(0,1fr)}}

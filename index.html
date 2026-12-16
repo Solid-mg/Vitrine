@@ -218,9 +218,13 @@
   <form id="formulaire">
     <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" required></label>
     <label for="f-ent">Entreprise<input id="f-ent" name="entreprise" autocomplete="organization" required></label>
+    <label for="f-email">Votre e-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label for="f-tel">Téléphone (facultatif)<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
     <label for="f-taille">Utilisateurs prévus<select id="f-taille" name="taille"><option>1 à 5</option><option>6 à 20</option><option>21 à 100</option><option>Plus de 100</option></select></label>
     <label for="f-besoin" class="large">L’opération à améliorer<textarea id="f-besoin" name="besoin" rows="3" required placeholder="Ex. : le stock du dépôt ne correspond jamais aux factures."></textarea></label>
-    <button class="btn" type="submit">Préparer mon message</button>
+    <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <button class="btn" type="submit">Envoyer ma demande</button>
+    <p class="note">Vos réponses nous sont transmises par e-mail via FormSubmit et servent seulement à vous répondre.</p>
     <p id="retour" role="status"></p>
   </form>
 </section>

@@ -123,27 +123,31 @@
   });
   choisir(0);
 
-  // ---------- Contact : le message part de la messagerie du visiteur, rien n'est stocké ici ----------
-  const bouton = $('formulaire').querySelector('button');
-  bouton.textContent = CONTACT.whatsapp ? 'Envoyer sur WhatsApp' : CONTACT.email ? 'Envoyer par e-mail' : 'Copier mon message';
-  $('formulaire').addEventListener('submit', async (e) => {
+  // ---------- Contact : envoi direct par FormSubmit (gratuit, sans compte) vers CONTACT.email ----------
+  const form = $('formulaire'), bouton = form.querySelector('button'), retour = $('retour');
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    const msg = `Bonjour, je souhaite une démonstration de SOLID.\n\nNom : ${f.get('nom')}\nEntreprise : ${f.get('entreprise')}\nUtilisateurs prévus : ${f.get('taille')}\nOpération à améliorer : ${f.get('besoin')}`;
-    if (CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    else if (CONTACT.email) {
-      const sujet = encodeURIComponent('Démonstration SOLID'), corps = encodeURIComponent(msg);
-      // Sans messagerie configurée, mailto n'ouvre rien : le message est aussi copié et Gmail proposé.
-      const copie = await navigator.clipboard.writeText(msg).then(() => true, () => false);
-      $('retour').replaceChildren('Votre messagerie s’ouvre : il reste à envoyer le message. Rien ne s’ouvre ? ',
-        el('a', { href: `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}&su=${sujet}&body=${corps}`, target: '_blank', rel: 'noopener', textContent: 'Écrire avec Gmail' }),
-        ` ou écrivez à ${CONTACT.email}${copie ? ' (message déjà copié)' : ''}.`);
-      location.href = `mailto:${CONTACT.email}?subject=${sujet}&body=${corps}`;
+    if (bouton.disabled) return;
+    const f = new FormData(form);
+    const champs = { Nom: f.get('nom'), Entreprise: f.get('entreprise'), email: f.get('email'), Téléphone: f.get('tel') || 'non indiqué', 'Utilisateurs prévus': f.get('taille'), 'Opération à améliorer': f.get('besoin') };
+    const sujet = `Demande de démo SOLID : ${champs.Entreprise}`;
+    bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; retour.textContent = '';
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ ...champs, _subject: sujet, _template: 'table', _honey: f.get('_honey') }),
+      });
+      const { success } = await r.json();
+      if (!r.ok || String(success) !== 'true') throw new Error('refus');
+      form.reset();
+      retour.textContent = 'Message envoyé, merci. Nous vous répondons par e-mail ou par téléphone.';
+      form.dispatchEvent(new Event('envoye'));
+    } catch {
+      // La saisie reste dans le formulaire ; l'e-mail classique sert de secours.
+      const corps = Object.entries(champs).map(([c, v]) => `${c} : ${v}`).join('\n');
+      retour.replaceChildren('L’envoi n’a pas abouti. Votre message est conservé : réessayez, ou ', el('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, textContent: 'envoyez-le par e-mail' }), '.');
     }
-    else {
-      try { await navigator.clipboard.writeText(msg); $('retour').textContent = 'Message copié. Collez-le dans la conversation de votre choix.'; }
-      catch { $('retour').textContent = msg; }
-    }
+    bouton.disabled = false; bouton.textContent = 'Envoyer ma demande';
   });
   if (CONTACT.whatsapp) $('coordonnees').append(el('a', { href: `https://wa.me/${CONTACT.whatsapp}`, textContent: '+' + CONTACT.whatsapp }), CONTACT.email ? ' · ' : '');
   if (CONTACT.email) $('coordonnees').append(el('a', { href: `mailto:${CONTACT.email}`, textContent: CONTACT.email }));
@@ -160,7 +164,7 @@
     $('mesure').hidden = false;
 
     for (const a of document.querySelectorAll('a[href="#contact"]')) a.addEventListener('click', () => suivre('clic-demo', { endroit: a.closest('header') ? 'menu' : a.closest('.hero') ? 'accueil' : 'comptable' }));
-    $('formulaire').addEventListener('submit', () => suivre('formulaire-envoye', { canal: CONTACT.whatsapp ? 'whatsapp' : CONTACT.email ? 'email' : 'copie' }));
+    form.addEventListener('envoye', () => suivre('formulaire-envoye'));
     $('suivant').addEventListener('click', () => suivre('vente-essayee'));
     [...$('onglets').children].forEach((b) => b.addEventListener('click', () => suivre('ecran-vu', { ecran: b.textContent })));
     for (const d of document.querySelectorAll('.faq summary')) d.addEventListener('click', () => { if (!d.parentNode.open) suivre('question-ouverte', { question: d.textContent }); });

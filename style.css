@@ -1,7 +1,7 @@
 @font-face{font-family:Display;src:url(fonts/display.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Texte;src:url(fonts/text.woff2) format("woff2");font-weight:300 700;font-display:swap}
 :root{color-scheme:light;--encre:#04152e;--doux:#3d4f66;--vert:#6cc24a;--vertf:#0a6e31;--bleu:#00a6ff;--clair:#eaf4fb;--trait:#cfdce7}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:#fff;color:var(--encre);font:17px/1.6 Texte,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
@@ -104,9 +104,10 @@ details p{padding:0 40px 22px 0;color:var(--doux)}
 .contact>div p{font-size:19px;margin-top:20px;max-width:30em}
 form{background:#fff;border-radius:10px;padding:clamp(20px,3vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
 label{font-weight:500;font-size:16px;display:block}
-label.large,label:nth-of-type(3),form .btn,#retour{grid-column:1/-1}
+label.large,label:nth-of-type(5),form .btn,form .note,#retour{grid-column:1/-1}
 input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:11px 13px;font:17px Texte,sans-serif;color:var(--encre);background:#fff;border:1.5px solid #7f93a8;border-radius:6px}
 textarea{resize:vertical}::placeholder{color:#63758a}
+form .note{font-size:15px;color:var(--doux)}form .btn:disabled{opacity:.6;cursor:wait}
 #retour{font-size:16px;white-space:pre-line}#retour:empty{display:none}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:32px max(5vw,16px);color:var(--doux);font-size:16px}
 footer .marque{color:var(--encre)}#coordonnees{margin-left:auto}

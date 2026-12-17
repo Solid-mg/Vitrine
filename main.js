@@ -1,7 +1,7 @@
 {
   // ===== À REMPLIR DÈS QUE POSSIBLE =====
   // whatsapp : numéro international sans « + » ni espaces (ex. 261XXXXXXXXX). email : adresse professionnelle.
-  const CONTACT = { whatsapp: '261325345072', email: 'solid.sass.mg@gmail.com' };
+  const CONTACT = { whatsapp: '261325345072', email: 'solid.sass.mg@gmail.com', facebook: '100092325732305' }; // facebook : identifiant ou nom de la page (m.me/…)
   // web3forms : clé d'accès gratuite (web3forms.com > entrer l'e-mail ci-dessus, la clé arrive par e-mail). Vide : la demande s'ouvre dans WhatsApp, prête à envoyer.
   const WEB3FORMS = '';
 
@@ -161,8 +161,13 @@
     }
     bouton.disabled = false; bouton.textContent = 'Envoyer ma demande';
   });
-  if (CONTACT.whatsapp) $('coordonnees').append(el('a', { href: `https://wa.me/${CONTACT.whatsapp}`, textContent: 'WhatsApp ' + CONTACT.whatsapp.replace(/^261(\d{2})(\d{2})(\d{3})(\d{2})$/, '0$1 $2 $3 $4') }), CONTACT.email ? ' · ' : '');
-  if (CONTACT.email) $('coordonnees').append(el('a', { href: `mailto:${CONTACT.email}`, textContent: CONTACT.email }));
+  // Liens directs : WhatsApp, Messenger (page Facebook), e-mail
+  const wa = CONTACT.whatsapp && { href: `https://wa.me/${CONTACT.whatsapp}`, textContent: 'WhatsApp ' + CONTACT.whatsapp.replace(/^261(\d{2})(\d{2})(\d{3})(\d{2})$/, '0$1 $2 $3 $4') };
+  const fb = CONTACT.facebook && { href: `https://m.me/${CONTACT.facebook}`, textContent: 'Messenger', target: '_blank', rel: 'noopener' };
+  const ml = CONTACT.email && { href: `mailto:${CONTACT.email}`, textContent: CONTACT.email };
+  const liens = (cibles) => cibles.filter(Boolean).flatMap((o, i) => [i ? ' · ' : '', el('a', o.href.startsWith('https') ? { target: '_blank', rel: 'noopener', ...o } : o)]);
+  $('coordonnees').append(...liens([wa, fb, ml]));
+  form.append(el('p', { className: 'note' }, 'Ou écrivez-nous directement : ', ...liens([wa && { ...wa, textContent: 'WhatsApp' }, fb])));
 
   // ---------- Statistiques : actions seulement, jamais le contenu du formulaire ----------
   if (STATS.umami && location.hostname === STATS.domaine) {

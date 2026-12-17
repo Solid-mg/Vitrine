@@ -180,7 +180,7 @@ html{overflow-x:clip}.duo,#ecrans{overflow-x:clip}
 .activites img{width:auto;max-width:100%;height:170px;object-fit:contain;object-position:left center;margin-bottom:26px}
 .activites h3{font-size:28px}.activites p{margin-top:12px;color:var(--doux)}.activites .metier{margin-top:4px;color:var(--encre);font-weight:700;line-height:1.4}
 .activites .logo-lien{display:inline-block;border-radius:10px;cursor:pointer;transition:transform .25s,box-shadow .25s}
-.activites .logo-lien img{margin-bottom:0;display:block}.activites .logo-lien{margin-bottom:26px}
+.activites .logo-lien img{margin-bottom:0;display:block;border-radius:8px}.activites .logo-lien{margin-bottom:26px}
 .activites .logo-lien:hover,.activites .logo-lien:focus-visible{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 28px rgba(0,0,0,.14)}
 .activites .voir-site{display:inline-block;margin-top:16px;font-weight:700;color:var(--encre);text-decoration:underline;text-underline-offset:4px}
 .activites .voir-site:hover{text-decoration-thickness:2px}

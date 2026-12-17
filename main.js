@@ -1,7 +1,7 @@
 {
   // ===== À REMPLIR DÈS QUE POSSIBLE =====
   // whatsapp : numéro international sans « + » ni espaces (ex. 261XXXXXXXXX). email : adresse professionnelle.
-  const CONTACT = { whatsapp: '', email: 'solid.sass.mg@gmail.com' };
+  const CONTACT = { whatsapp: '261325345072', email: 'solid.sass.mg@gmail.com' };
 
   // ===== STATISTIQUES (Umami, sans cookie) =====
   // umami : identifiant du site (Umami > Settings > Websites > Website ID). Vide : aucun suivi.
@@ -149,7 +149,7 @@
     }
     bouton.disabled = false; bouton.textContent = 'Envoyer ma demande';
   });
-  if (CONTACT.whatsapp) $('coordonnees').append(el('a', { href: `https://wa.me/${CONTACT.whatsapp}`, textContent: '+' + CONTACT.whatsapp }), CONTACT.email ? ' · ' : '');
+  if (CONTACT.whatsapp) $('coordonnees').append(el('a', { href: `https://wa.me/${CONTACT.whatsapp}`, textContent: 'WhatsApp ' + CONTACT.whatsapp.replace(/^261(\d{2})(\d{2})(\d{3})(\d{2})$/, '0$1 $2 $3 $4') }), CONTACT.email ? ' · ' : '');
   if (CONTACT.email) $('coordonnees').append(el('a', { href: `mailto:${CONTACT.email}`, textContent: CONTACT.email }));
 
   // ---------- Statistiques : actions seulement, jamais le contenu du formulaire ----------

@@ -2,6 +2,8 @@
   // ===== À REMPLIR DÈS QUE POSSIBLE =====
   // whatsapp : numéro international sans « + » ni espaces (ex. 261XXXXXXXXX). email : adresse professionnelle.
   const CONTACT = { whatsapp: '261325345072', email: 'solid.sass.mg@gmail.com' };
+  // web3forms : clé d'accès gratuite (web3forms.com > entrer l'e-mail ci-dessus, la clé arrive par e-mail). Vide : la demande s'ouvre dans WhatsApp, prête à envoyer.
+  const WEB3FORMS = '';
 
   // ===== STATISTIQUES (Umami, sans cookie) =====
   // umami : identifiant du site (Umami > Settings > Websites > Website ID). Vide : aucun suivi.
@@ -123,7 +125,7 @@
   });
   choisir(0);
 
-  // ---------- Contact : envoi direct par FormSubmit (gratuit, sans compte) vers CONTACT.email ----------
+  // ---------- Contact : Web3Forms (gratuit) vers CONTACT.email ; sans clé, message WhatsApp prérempli ----------
   const form = $('formulaire'), bouton = form.querySelector('button'), retour = $('retour');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -131,20 +133,30 @@
     const f = new FormData(form);
     const champs = { Nom: f.get('nom'), Entreprise: f.get('entreprise'), email: f.get('email'), Téléphone: f.get('tel') || 'non indiqué', 'Utilisateurs prévus': f.get('taille'), 'Opération à améliorer': f.get('besoin') };
     const sujet = `Demande de démo SOLID : ${champs.Entreprise}`;
+    const corps = Object.entries(champs).map(([c, v]) => `${c} : ${v}`).join('\n');
+    const envoye = () => { form.reset(); form.dispatchEvent(new Event('envoye')); };
+
+    if (!WEB3FORMS) {
+      // Appel synchrone : les navigateurs mobiles bloquent l'ouverture après un await.
+      const lien = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(sujet + '\n\n' + corps)}`;
+      window.open(lien, '_blank', 'noopener');
+      retour.replaceChildren('WhatsApp s’ouvre avec votre demande prête : appuyez sur Envoyer. Sinon, ', el('a', { href: lien, target: '_blank', rel: 'noopener', textContent: 'ouvrez-la ici' }), ' ou ', el('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, textContent: 'écrivez-nous par e-mail' }), '.');
+      envoye();
+      return;
+    }
+
     bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; retour.textContent = '';
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({ ...champs, _subject: sujet, _template: 'table', _honey: f.get('_honey') }),
+        body: JSON.stringify({ ...champs, access_key: WEB3FORMS, subject: sujet, from_name: 'Site SOLID', botcheck: f.get('_honey') ? 'oui' : '' }),
       });
       const { success } = await r.json();
-      if (!r.ok || String(success) !== 'true') throw new Error('refus');
-      form.reset();
+      if (!r.ok || success !== true) throw new Error('refus');
       retour.textContent = 'Message envoyé, merci. Nous vous répondons par e-mail ou par téléphone.';
-      form.dispatchEvent(new Event('envoye'));
+      envoye();
     } catch {
       // La saisie reste dans le formulaire ; l'e-mail classique sert de secours.
-      const corps = Object.entries(champs).map(([c, v]) => `${c} : ${v}`).join('\n');
       retour.replaceChildren('L’envoi n’a pas abouti. Votre message est conservé : réessayez, ou ', el('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, textContent: 'envoyez-le par e-mail' }), '.');
     }
     bouton.disabled = false; bouton.textContent = 'Envoyer ma demande';

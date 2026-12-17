@@ -37,6 +37,7 @@
     <a href="#directions">Pour les directions</a>
     <a href="#demarrer">Déploiement</a>
   </nav>
+  <div class="langues" role="group" aria-label="Langue · Fiteny · Language"><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-l="mg" lang="mg" aria-label="Malagasy">MG</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button></div>
   <a class="btn" href="#contact">Demander une démo</a>
 </header>
 
@@ -67,14 +68,14 @@
 </section>
 
 <section class="bande duo" id="erp">
-  <div class="desordre" role="img" aria-label="Un cahier indique 550 500, un tableur 448 000 et un message annonce 525 000 en caisse pour la même journée.">
+  <div class="desordre" role="img" aria-label="Un cahier indique 550 500, un tableur 453 000 et un message annonce 525 000 en caisse pour la même journée.">
     <img src="img/tableur.webp" alt="" width="1600" height="1290">
     <img src="img/cahier.webp" alt="" width="1600" height="1290">
     <img src="img/telephone.webp" alt="" width="1600" height="1290">
   </div>
   <div>
     <h2>Une seule journée de vente, trois totaux différents.</h2>
-    <p>Le cahier dit 550 500. Le tableur dit 448 000. La caisse contient 525 000. Personne n’a forcément triché : chacun a noté sa part, à sa façon, à un moment différent.</p>
+    <p>Le cahier dit 550 500. Le tableur dit 453 000. La caisse contient 525 000. Personne n’a forcément triché : chacun a noté sa part, à sa façon, à un moment différent.</p>
     <p>Un <strong>ERP</strong> est un logiciel de gestion où tous les services travaillent sur les mêmes données. Le vendeur, le magasinier, le livreur et le comptable ne recopient plus : ils complètent la même opération.</p>
   </div>
 </section>
@@ -82,7 +83,7 @@
 <section class="bande clair" id="chaine">
   <div class="tete">
     <h2>Suivez une vente, du comptoir à la caisse.</h2>
-    <p>Vous vendez 5 bidons d’huile à 154 000 Ar. Regardez ce qui change pour chaque service, ou avancez vous-même étape par étape.</p>
+    <p>Vous vendez 5 bidons d’huile de 20 L à 164 000 Ar. Regardez ce qui change pour chaque service, ou avancez vous-même étape par étape.</p>
   </div>
   <div class="sim">
     <ol id="etapes"></ol>
@@ -156,7 +157,7 @@
     <div>
       <h3>Direction générale</h3>
       <h4>Et si nos façons de faire sont particulières ?</h4>
-      <p>Un moteur commun gère les comptes, les droits, les listes et les documents. Les règles propres à votre métier s’ajoutent par-dessus. Ce moteur porte déjà des applications de restauration, de livraison, d’épicerie, de location événementielle et de gestion de résidence avec contrôle d’accès par badge.</p>
+      <p>SOLID s’adapte à votre métier : les bases sont communes, et vos règles, vos documents et vos écrans s’ajoutent par-dessus. Il fait déjà tourner des restaurants, des livraisons, des épiceries, de la location événementielle et des résidences.</p>
       <h4>Faut-il tout basculer d’un coup ?</h4>
       <p>Non. On commence par un service, on mesure, puis on décide de la suite.</p>
     </div>
@@ -217,12 +218,12 @@
     <p>La démonstration partira de ce cas précis, pas d’une présentation générale.</p>
   </div>
   <form id="formulaire">
-    <label for="f-nom">Votre nom<input id="f-nom" name="nom" autocomplete="name" required></label>
-    <label for="f-ent">Entreprise<input id="f-ent" name="entreprise" autocomplete="organization" required></label>
-    <label for="f-email">Votre e-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-    <label for="f-tel">Téléphone (facultatif)<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
-    <label for="f-taille">Utilisateurs prévus<select id="f-taille" name="taille"><option>1 à 5</option><option>6 à 20</option><option>21 à 100</option><option>Plus de 100</option></select></label>
-    <label for="f-besoin" class="large">L’opération à améliorer<textarea id="f-besoin" name="besoin" rows="3" required placeholder="Ex. : le stock du dépôt ne correspond jamais aux factures."></textarea></label>
+    <label for="f-nom"><span>Votre nom</span><input id="f-nom" name="nom" autocomplete="name" required></label>
+    <label for="f-ent"><span>Entreprise</span><input id="f-ent" name="entreprise" autocomplete="organization" required></label>
+    <label for="f-email"><span>Votre e-mail</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label for="f-tel"><span>Téléphone (facultatif)</span><input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+    <label for="f-taille"><span>Utilisateurs prévus</span><select id="f-taille" name="taille"><option>1 à 5</option><option>6 à 20</option><option>21 à 100</option><option>Plus de 100</option></select></label>
+    <label for="f-besoin" class="large"><span>L’opération à améliorer</span><textarea id="f-besoin" name="besoin" rows="3" required placeholder="Ex. : le stock du dépôt ne correspond jamais aux factures."></textarea></label>
     <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <button class="btn" type="submit">Envoyer ma demande</button>
     <p class="note">Vos réponses nous parviennent par WhatsApp ou par e-mail et servent seulement à vous répondre.</p>
@@ -237,6 +238,7 @@
   <p id="mesure" hidden>Mesure d’audience anonyme, sans cookie.</p>
   <p id="coordonnees"></p>
 </footer>
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

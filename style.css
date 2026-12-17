@@ -23,6 +23,8 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:28px
 nav{display:flex;gap:28px;margin-left:auto}
 nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
 header .btn{min-height:44px;padding:0 18px;font-size:16px;flex:none}
+.langues{display:flex;gap:2px;flex:none}.langues button{min-width:40px;min-height:40px;padding:0 6px;border:1.5px solid transparent;border-radius:6px;background:none;color:var(--doux);font:700 14px Texte,sans-serif;letter-spacing:.04em;cursor:pointer}.langues button:hover{color:var(--encre)}.langues [aria-pressed=true]{color:var(--encre);border-color:var(--vert)}
+nav+.langues{margin-left:0}
 
 .hero{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);align-items:center;padding-left:max(5vw,16px);min-height:min(780px,calc(100svh - 67px));overflow:clip}
 .hero-txt{padding-block:48px;position:relative;z-index:1}
@@ -157,7 +159,7 @@ footer .marque{color:var(--encre)}#coordonnees{margin-left:auto}
 @keyframes changer{from{opacity:0;transform:translateX(34px)}}
 @keyframes saut{from{transform:translateY(12px);opacity:.2}}
 
-@media(max-width:1000px){nav{display:none}header .btn{margin-left:auto}
+@media(max-width:1000px){nav{display:none}.langues{margin-left:auto}
  .tete,.duo,.contact,.faq{grid-template-columns:minmax(0,1fr)}
  .sim{grid-template-columns:minmax(0,1fr)}#etapes{border-right:0;border-bottom:1px solid var(--trait)}
  #panneau{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -167,7 +169,7 @@ footer .marque{color:var(--encre)}#coordonnees{margin-left:auto}
  .hero{grid-template-columns:minmax(0,1fr);padding-inline:16px;min-height:0}.hero-txt{padding-block:36px 0}
  .chapo{font-size:18px;margin:20px 0 22px}.etages{width:112%;margin:-12px -6% -20px}
  .tailles{grid-template-columns:minmax(0,1fr);gap:48px}.tailles p{min-height:0}}
-@media(max-width:520px){header{gap:12px}.marque{font-size:21px}header .btn{padding:0 13px;font-size:15px}
+@media(max-width:520px){.langues button{min-width:32px;padding:0 3px;font-size:13px}header .btn{font-size:14px}header{gap:8px}.marque{font-size:21px}header .btn{padding:0 13px;font-size:15px}
  #etapes li{padding:14px 18px}#etat div{padding:16px 14px}#etat dd{font-size:19px}.sim-bas{padding:18px}.sim-bas .btn{width:100%}
  .etapes-projet,form{grid-template-columns:minmax(0,1fr)}.cadre{height:auto}.cadre img{height:auto;max-height:560px}#coordonnees{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -185,3 +187,7 @@ html{overflow-x:clip}.duo,#ecrans{overflow-x:clip}
 .activites .voir-site{display:inline-block;margin-top:16px;font-weight:700;color:var(--encre);text-decoration:underline;text-underline-offset:4px}
 .activites .voir-site:hover{text-decoration-thickness:2px}
 @media(max-width:900px){.activites{grid-template-columns:minmax(0,1fr)}.activites img{height:140px}}
+@media(max-width:440px){.marque{font-size:0;gap:0}}
+nav a{white-space:nowrap}
+@media(max-width:1180px){nav{gap:16px}nav a{font-size:15px}header{gap:16px}}
+@media(max-width:1240px){html[lang=mg] nav{display:none}html[lang=mg] .langues{margin-left:auto}}

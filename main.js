@@ -14,32 +14,33 @@
   const ar = (n) => n.toLocaleString('fr-FR').replace(/\s/g, ' ') + ' Ar';
 
   // ---------- Suivre une vente (même enchaînement que SOLID : vente, facture, livraison, règlement) ----------
-  const etapes = [
-    { t: 'La vente est enregistrée', d: 'Le vendeur choisit le client et les articles.', b: 'Enregistrer la vente', n: 'La vente existe. Rien n’est encore sorti du dépôt, et la caisse n’a pas bougé.' },
-    { t: 'La facture est créée', d: 'Elle reprend la vente, sans nouvelle saisie.', b: 'Créer la facture', n: 'Le comptable voit aussitôt 770 000 Ar à encaisser.' },
-    { t: 'La livraison est clôturée', d: 'Le stock sort au moment où la marchandise part.', b: 'Clôturer la livraison', n: 'Le magasinier lit 35 bidons, sans refaire le compte.' },
-    { t: 'Le client règle', d: 'L’argent entre dans la caisse choisie.', b: 'Enregistrer le règlement', n: 'La facture est soldée et la caisse est à jour. Chaque service lit la même histoire.' },
+  const etapes = () => [
+    { t: tr('La vente est enregistrée'), d: tr('Le vendeur choisit le client et les articles.'), b: tr('Enregistrer la vente'), n: tr('La vente existe. Rien n’est encore sorti du dépôt, et la caisse n’a pas bougé.') },
+    { t: tr('La facture est créée'), d: tr('Elle reprend la vente, sans nouvelle saisie.'), b: tr('Créer la facture'), n: tr('Le comptable voit aussitôt 820 000 Ar à encaisser.') },
+    { t: tr('La livraison est clôturée'), d: tr('Le stock sort au moment où la marchandise part.'), b: tr('Clôturer la livraison'), n: tr('Le magasinier lit 35 bidons, sans refaire le compte.') },
+    { t: tr('Le client règle'), d: tr('L’argent entre dans la caisse choisie.'), b: tr('Enregistrer le règlement'), n: tr('La facture est soldée et la caisse est à jour. Chaque service lit la même histoire.') },
   ];
   const lignes = (n) => [
-    ['Vente', n >= 1 ? 'Enregistrée' : 'Aucune'],
-    ['Facture', n >= 4 ? 'Payée' : n >= 2 ? 'Validée' : 'Aucune'],
-    ['Stock d’huile au dépôt', (n >= 3 ? 35 : 40) + ' bidons'],
-    ['Reste à encaisser', ar(n === 2 || n === 3 ? 770000 : 0)],
-    ['Caisse magasin', ar(n >= 4 ? 2020000 : 1250000)],
-    ['Recopies à la main', '0'],
+    [tr('Vente'), n >= 1 ? tr('Enregistrée') : tr('Aucune')],
+    [tr('Facture'), n >= 4 ? tr('Payée') : n >= 2 ? tr('Validée') : tr('Aucune')],
+    [tr('Stock d’huile au dépôt'), (n >= 3 ? 35 : 40) + ' ' + tr('bidons')],
+    [tr('Reste à encaisser'), ar(n === 2 || n === 3 ? 820000 : 0)],
+    [tr('Caisse magasin'), ar(n >= 4 ? 2070000 : 1250000)],
+    [tr('Recopies à la main'), '0'],
   ];
   let pas = 0, avant = lignes(0);
   const COCHE = '<svg viewBox="0 0 14 12" fill="none" stroke="#fff" stroke-width="2.6"><path d="M1 6l4 4 8-9"/></svg>';
   const dessiner = () => {
-    $('etapes').replaceChildren(...etapes.map((e, i) => {
+    const et = etapes();
+    $('etapes').replaceChildren(...et.map((e, i) => {
       const rond = el('i'); rond.innerHTML = COCHE;
       return el('li', { className: i < pas ? 'fait' : '' }, rond, el('div', {}, el('b', { textContent: e.t }), el('span', { textContent: e.d })));
     }));
     const l = lignes(pas);
     $('etat').replaceChildren(...l.map(([k, v], i) => el('div', { className: pas && v !== avant[i][1] ? 'neuf' : '' }, el('dt', { textContent: k }), el('dd', { textContent: v }))));
     avant = l;
-    $('suivant').textContent = pas < 4 ? etapes[pas].b : 'Recommencer';
-    $('note').textContent = pas ? etapes[pas - 1].n : 'Au départ : 40 bidons en stock et 1 250 000 Ar en caisse.';
+    $('suivant').textContent = pas < 4 ? et[pas].b : tr('Recommencer');
+    $('note').textContent = pas ? et[pas - 1].n : tr('Au départ : 40 bidons en stock et 1 250 000 Ar en caisse.');
   };
   dessiner();
 
@@ -50,7 +51,7 @@
   const rythmer = () => {
     clearTimeout(minuteur);
     $('auto').hidden = calme;
-    $('auto').textContent = lecture ? 'Mettre en pause' : 'Lecture automatique';
+    $('auto').textContent = lecture ? tr('Mettre en pause') : tr('Lecture automatique');
     $('etat').setAttribute('aria-live', lecture ? 'off' : 'polite');
     if (lecture && visible) minuteur = setTimeout(() => { avancer(); rythmer(); }, pas === 4 ? 4500 : pas === 0 ? 1500 : 2900);
   };
@@ -102,18 +103,20 @@
     ['cuisine', 'Cuisine', 'Un exemple d’adaptation à un métier : les commandes du restaurant passent de « à préparer » à « remise ».'],
     ['tel', 'Sur téléphone', 'La même vente directe, réorganisée pour un petit écran tactile.'],
   ];
+  let courant = 0;
   const choisir = (i, focus) => {
-    const [f, t, d] = ecrans[i];
+    courant = i;
+    const [f, t0, d0] = ecrans[i], t = tr(t0), d = tr(d0);
     [...$('onglets').children].forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && focus) b.focus(); });
     const img = $('capture');
     img.removeAttribute('width'); img.removeAttribute('height');
-    img.src = `img/ecran-${f}.webp`; img.alt = `Écran SOLID : ${t}`;
+    img.src = `img/ecran-${f}.webp`; img.alt = `${tr('Écran SOLID :')} ${t}`;
     for (const e of [img, img.closest('figure').querySelector('figcaption')]) { e.classList.remove('change'); void e.offsetWidth; e.classList.add('change'); }
     $('cap-titre').textContent = t; $('cap-texte').textContent = d;
     $('panneau').setAttribute('aria-labelledby', 'o-' + f);
   };
   $('onglets').append(...ecrans.map(([f, t], i) => {
-    const b = el('button', { id: 'o-' + f, type: 'button', textContent: t, onclick: () => choisir(i) });
+    const b = el('button', { id: 'o-' + f, type: 'button', textContent: tr(t), onclick: () => choisir(i) });
     b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panneau');
     return b;
   }));
@@ -132,7 +135,7 @@
     if (bouton.disabled) return;
     const f = new FormData(form);
     const champs = { Nom: f.get('nom'), Entreprise: f.get('entreprise'), email: f.get('email'), Téléphone: f.get('tel') || 'non indiqué', 'Utilisateurs prévus': f.get('taille'), 'Opération à améliorer': f.get('besoin') };
-    const sujet = `Demande de démo SOLID : ${champs.Entreprise}`;
+    const sujet = `Demande de démo SOLID : ${champs.Entreprise}`; // lu par l’équipe : toujours en français
     const corps = Object.entries(champs).map(([c, v]) => `${c} : ${v}`).join('\n');
     const envoye = () => { form.reset(); form.dispatchEvent(new Event('envoye')); };
 
@@ -140,12 +143,12 @@
       // Appel synchrone : les navigateurs mobiles bloquent l'ouverture après un await.
       const lien = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(sujet + '\n\n' + corps)}`;
       window.open(lien, '_blank', 'noopener');
-      retour.replaceChildren('WhatsApp s’ouvre avec votre demande prête : appuyez sur Envoyer. Sinon, ', el('a', { href: lien, target: '_blank', rel: 'noopener', textContent: 'ouvrez-la ici' }), ' ou ', el('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, textContent: 'écrivez-nous par e-mail' }), '.');
+      retour.replaceChildren(tr('WhatsApp s’ouvre avec votre demande prête : appuyez sur Envoyer. Sinon,') + ' ', el('a', { href: lien, target: '_blank', rel: 'noopener', textContent: tr('ouvrez-la ici') }), ' ' + tr('ou') + ' ', el('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, textContent: tr('écrivez-nous par e-mail') }), '.');
       envoye();
       return;
     }
 
-    bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; retour.textContent = '';
+    bouton.disabled = true; bouton.textContent = tr('Envoi en cours…'); retour.textContent = '';
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000),
@@ -153,13 +156,13 @@
       });
       const { success } = await r.json();
       if (!r.ok || success !== true) throw new Error('refus');
-      retour.textContent = 'Message envoyé, merci. Nous vous répondons par e-mail ou par téléphone.';
+      retour.textContent = tr('Message envoyé, merci. Nous vous répondons par e-mail ou par téléphone.');
       envoye();
     } catch {
       // La saisie reste dans le formulaire ; l'e-mail classique sert de secours.
-      retour.replaceChildren('L’envoi n’a pas abouti. Votre message est conservé : réessayez, ou ', el('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, textContent: 'envoyez-le par e-mail' }), '.');
+      retour.replaceChildren(tr('L’envoi n’a pas abouti. Votre message est conservé : réessayez, ou') + ' ', el('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, textContent: tr('envoyez-le par e-mail') }), '.');
     }
-    bouton.disabled = false; bouton.textContent = 'Envoyer ma demande';
+    bouton.disabled = false; bouton.textContent = tr('Envoyer ma demande');
   });
   // Liens directs : WhatsApp, Messenger (page Facebook), e-mail
   const wa = CONTACT.whatsapp && { href: `https://wa.me/${CONTACT.whatsapp}`, textContent: 'WhatsApp ' + CONTACT.whatsapp.replace(/^261(\d{2})(\d{2})(\d{3})(\d{2})$/, '0$1 $2 $3 $4') };
@@ -167,7 +170,17 @@
   const ml = CONTACT.email && { href: `mailto:${CONTACT.email}`, textContent: CONTACT.email };
   const liens = (cibles) => cibles.filter(Boolean).flatMap((o, i) => [i ? ' · ' : '', el('a', o.href.startsWith('https') ? { target: '_blank', rel: 'noopener', ...o } : o)]);
   $('coordonnees').append(...liens([wa, fb, ml]));
-  form.append(el('p', { className: 'note' }, 'Ou écrivez-nous directement : ', ...liens([wa && { ...wa, textContent: 'WhatsApp' }, fb])));
+  const noteDirecte = el('p', { className: 'note' });
+  const majContact = () => noteDirecte.replaceChildren(tr('Ou écrivez-nous directement :') + ' ', ...liens([wa && { ...wa, textContent: 'WhatsApp' }, fb]));
+  majContact(); form.append(noteDirecte);
+
+  // ---------- Changement de langue : on redessine ce que le script a construit ----------
+  document.addEventListener('langue', () => {
+    avant = lignes(pas); dessiner(); rythmer();
+    [...$('onglets').children].forEach((b, j) => { b.textContent = tr(ecrans[j][1]); });
+    choisir(courant);
+    majContact(); retour.textContent = ''; if (!bouton.disabled) bouton.textContent = tr('Envoyer ma demande');
+  });
 
   // ---------- Statistiques : actions seulement, jamais le contenu du formulaire ----------
   if (STATS.umami && location.hostname === STATS.domaine) {

@@ -163,12 +163,23 @@
   const majContact = () => noteDirecte.replaceChildren(tr('Ou écrivez-nous directement :') + ' ', ...liens([wa && { ...wa, textContent: 'WhatsApp' }, fb]));
   majContact(); form.append(noteDirecte);
 
+  // Bouton WhatsApp toujours visible, avec un premier message prêt
+  const icone = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>';
+  const waFlottant = wa && el('a', { id: 'wa-flottant', target: '_blank', rel: 'noopener' });
+  const majFlottant = () => {
+    if (!waFlottant) return;
+    waFlottant.href = `${wa.href}?text=${encodeURIComponent(tr('Bonjour, je voudrais une démo de SOLID.'))}`;
+    waFlottant.setAttribute('aria-label', tr('Écrire à SOLID sur WhatsApp'));
+    waFlottant.innerHTML = icone + '<span>WhatsApp</span>';
+  };
+  if (waFlottant) { majFlottant(); document.body.append(waFlottant); }
+
   // ---------- Changement de langue : on redessine ce que le script a construit ----------
   document.addEventListener('langue', () => {
     avant = lignes(pas); dessiner(); rythmer();
     [...$('onglets').children].forEach((b, j) => { b.textContent = tr(ecrans[j][1]); });
     choisir(courant);
-    majContact(); retour.textContent = ''; if (!bouton.disabled) bouton.textContent = tr('Envoyer ma demande');
+    majContact(); majFlottant(); retour.textContent = ''; if (!bouton.disabled) bouton.textContent = tr('Envoyer ma demande');
   });
 
   // ---------- Statistiques : actions seulement, jamais le contenu du formulaire ----------
@@ -184,6 +195,13 @@
 
     for (const a of document.querySelectorAll('a[href="#contact"]')) a.addEventListener('click', () => suivre('clic-demo', { endroit: a.closest('header') ? 'menu' : a.closest('.hero') ? 'accueil' : 'comptable' }));
     form.addEventListener('envoye', () => suivre('formulaire-envoye'));
+    // Contacts directs (WhatsApp, Messenger, e-mail) : le canal et l'endroit, jamais le message
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"], a[href^="https://m.me/"], a[href^="mailto:"]');
+      if (!a) return;
+      const canal = a.href.startsWith('https://wa.me/') ? 'whatsapp' : a.href.startsWith('https://m.me/') ? 'messenger' : 'email';
+      suivre('contact-direct', { canal, endroit: a.id === 'wa-flottant' ? 'bouton' : a.closest('footer') ? 'pied' : 'formulaire' });
+    });
     $('suivant').addEventListener('click', () => suivre('vente-essayee'));
     [...$('onglets').children].forEach((b) => b.addEventListener('click', () => suivre('ecran-vu', { ecran: b.textContent })));
     for (const d of document.querySelectorAll('.faq summary')) d.addEventListener('click', () => { if (!d.parentNode.open) suivre('question-ouverte', { question: d.textContent }); });

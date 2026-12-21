@@ -180,7 +180,9 @@
   "Message envoyé, merci. Nous vous répondons par e-mail ou par téléphone.": "Message sent, thank you. We will reply by e-mail or phone.",
   "L’envoi n’a pas abouti. Votre message est conservé : réessayez, ou": "Sending failed. Your message is kept: try again, or",
   "envoyez-le par e-mail": "send it by e-mail",
-  "Ou écrivez-nous directement :": "Or write to us directly:"
+  "Ou écrivez-nous directement :": "Or write to us directly:",
+  "Écrire à SOLID sur WhatsApp": "Message SOLID on WhatsApp",
+  "Bonjour, je voudrais une démo de SOLID.": "Hello, I would like a demo of SOLID."
  },
  "mg": {
   "Aller au contenu": "Mandeha any amin’ny votoaty",
@@ -359,11 +361,13 @@
   "Message envoyé, merci. Nous vous répondons par e-mail ou par téléphone.": "Lasa ny hafatra, misaotra. Hamaly anao amin’ny e-mailaka na amin’ny telefaona izahay.",
   "L’envoi n’a pas abouti. Votre message est conservé : réessayez, ou": "Tsy lasa ny fandefasana. Voatahiry ny hafatrao: avereno, na",
   "envoyez-le par e-mail": "alefaso amin’ny e-mailaka",
-  "Ou écrivez-nous directement :": "Na soraty mivantana anay:"
+  "Ou écrivez-nous directement :": "Na soraty mivantana anay:",
+  "Écrire à SOLID sur WhatsApp": "Manorata amin’ny SOLID amin’ny WhatsApp",
+  "Bonjour, je voudrais une démo de SOLID.": "Salama, te hahita demo ny SOLID aho."
  }
 };
   const LANGUES = ['fr', 'mg', 'en'];
-  const SAUF = '#etapes, #etat, #onglets, #cap-titre, #cap-texte, #note, #suivant, #auto, #retour, #coordonnees, #formulaire .note:last-child, .langues, script, svg';
+  const SAUF = '#etapes, #etat, #onglets, #cap-titre, #cap-texte, #note, #suivant, #auto, #retour, #coordonnees, #formulaire .note:last-child, #wa-flottant, .langues, script, svg';
   const INLINE = new Set(['STRONG', 'EM', 'B', 'I', 'BR']);
   const ATTRS = ['aria-label', 'placeholder', 'alt', 'title'];
   const LOCALES = { fr: 'fr_FR', mg: 'mg_MG', en: 'en_US' };

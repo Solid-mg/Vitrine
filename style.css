@@ -191,3 +191,11 @@ html{overflow-x:clip}.duo,#ecrans{overflow-x:clip}
 nav a{white-space:nowrap}
 @media(max-width:1180px){nav{gap:16px}nav a{font-size:15px}header{gap:16px}}
 @media(max-width:1240px){html[lang=mg] nav{display:none}html[lang=mg] .langues{margin-left:auto}}
+
+/* Bouton WhatsApp flottant */
+#wa-flottant{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:26px;background:var(--vertf);color:#fff;font:700 16px Texte,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(4,21,46,.28);transition:background .2s}
+#wa-flottant:hover{background:#085a28}
+#wa-flottant:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+footer{padding-bottom:96px}
+@media(max-width:520px){#wa-flottant{padding:0;width:56px;min-height:56px;justify-content:center;border-radius:50%}#wa-flottant span{display:none}}
+@media print{#wa-flottant{display:none}}
